@@ -309,3 +309,26 @@ https://github.com/samatha028/Enterprise-Agentic-AI-Platform
 ---
 
 *Built with Python, FastAPI, React, PostgreSQL, LangGraph, RAG, and Docker.*
+
+## System Architecture
+
+![Project Architecture](screenshots/architecture.png)
+## Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Agent Management
+![Agents](screenshots/agents.png)
+
+### Workflow Management
+![Workflows](screenshots/workflows.png)
+
+### Task Management
+![Tasks](screenshots/tasks.png)
+
+### Execution Tracking
+![Executions](screenshots/executions.png)
+
+### Settings
+![Settings](screenshots/settings.png)
