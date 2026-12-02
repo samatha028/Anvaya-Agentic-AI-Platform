@@ -17,3 +17,17 @@ venv/
 
 # IDE settings
 .vscode/
+# Frontend dependencies and build
+node_modules/
+frontend/dist/
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+
+# Environment files
+.env.*
+!.env.example
