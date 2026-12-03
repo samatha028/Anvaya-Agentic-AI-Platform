@@ -30,18 +30,20 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "https://enterprise-agentic-ai-platform-iit78b5ti-enterprise-ai-project.vercel.app"
-        "https://enterprise-agentic-ai-platform-bice.vercel.app"
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    
+allow_origins=[
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://enterprise-agentic-ai-platform-iit78b5ti-enterprise-ai-project.vercel.app",
+    "https://enterprise-agentic-ai-platform-bice.vercel.app"
+],
+allow_credentials=True,
+allow_methods=["*"],
+allow_headers=["*"],
 )
+
 
 
 app.include_router(users.router)
