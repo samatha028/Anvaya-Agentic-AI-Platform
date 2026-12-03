@@ -1,12 +1,9 @@
-
 import os
 import shutil
 import tempfile
 
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from pydantic import BaseModel
-
-from backend.rag.rag_service import rag_service
 
 
 router = APIRouter(
@@ -22,8 +19,9 @@ class QuestionRequest(BaseModel):
 @router.post("/upload")
 async def upload_document(file: UploadFile = File(...)):
 
-    allowed_extensions = [".txt", ".pdf", ".docx"]
+    from backend.rag.rag_service import rag_service
 
+    allowed_extensions = [".txt", ".pdf", ".docx"]
     extension = os.path.splitext(file.filename or "")[1].lower()
 
     if extension not in allowed_extensions:
@@ -39,13 +37,10 @@ async def upload_document(file: UploadFile = File(...)):
             delete=False,
             suffix=extension
         ) as temp_file:
-
             shutil.copyfileobj(file.file, temp_file)
             temp_path = temp_file.name
 
-        result = rag_service.add_document(temp_path)
-
-        return result
+        return rag_service.add_document(temp_path)
 
     except Exception as error:
         raise HTTPException(
@@ -70,6 +65,8 @@ def ask_question(request: QuestionRequest):
         )
 
     try:
+        from backend.rag.rag_service import rag_service
+
         return rag_service.ask_question(request.question)
 
     except Exception as error:

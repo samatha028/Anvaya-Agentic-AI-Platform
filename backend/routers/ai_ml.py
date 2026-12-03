@@ -1,8 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from backend.ai_ml.task_classifier import task_classifier
-
 router = APIRouter(
     prefix="/ai-ml",
     tags=["AI/ML"]
@@ -23,6 +21,8 @@ def predict_task(request: TaskPredictionRequest):
         )
 
     try:
+        from backend.ai_ml.task_classifier import task_classifier
+
         prediction = task_classifier.predict(
             request.task_description
         )

@@ -1,4 +1,3 @@
-
 from langgraph.graph import StateGraph, START, END
 
 from backend.agents.agent_state import AgentState
@@ -10,28 +9,13 @@ from backend.agents.agent_nodes import (
 
 workflow = StateGraph(AgentState)
 
-# Add agent nodes
-workflow.add_node(
-    "classify_task",
-    classify_task_node
-)
+workflow.add_node("classify_task", classify_task_node)
+workflow.add_node("execute_task", execute_task_node)
 
-workflow.add_node(
-    "execute_task",
-    execute_task_node
-)
-
-# Define workflow connections
 workflow.add_edge(START, "classify_task")
-
-workflow.add_edge(
-    "classify_task",
-    "execute_task"
-)
-
+workflow.add_edge("classify_task", "execute_task")
 workflow.add_edge("execute_task", END)
 
-# Compile LangGraph
 agent_graph = workflow.compile()
 
 

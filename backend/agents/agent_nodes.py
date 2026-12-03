@@ -1,8 +1,6 @@
-
-from backend.ai_ml.task_classifier import task_classifier
-
-
 def classify_task_node(state):
+
+    from backend.ai_ml.task_classifier import task_classifier
 
     task = state["task"]
 

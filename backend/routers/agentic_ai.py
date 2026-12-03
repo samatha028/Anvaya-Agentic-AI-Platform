@@ -1,8 +1,5 @@
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-
-from backend.agents.agent_graph import run_agent
 
 
 router = APIRouter(
@@ -25,6 +22,8 @@ def run_agent_task(request: AgentTaskRequest):
         )
 
     try:
+        from backend.agents.agent_graph import run_agent
+
         result = run_agent(request.task)
         result["task_type"] = str(result["task_type"])
         return result

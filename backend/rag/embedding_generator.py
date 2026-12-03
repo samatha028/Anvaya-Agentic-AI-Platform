@@ -1,7 +1,4 @@
 
-from sentence_transformers import SentenceTransformer
-
-
 class EmbeddingGenerator:
 
     def __init__(self):
@@ -9,10 +6,13 @@ class EmbeddingGenerator:
 
     def load_model(self):
         if self.model is None:
+            from sentence_transformers import SentenceTransformer
+
             self.model = SentenceTransformer(
                 "all-MiniLM-L6-v2",
                 device="cpu"
             )
+
         return self.model
 
     def generate_embeddings(self, texts: list[str]):
