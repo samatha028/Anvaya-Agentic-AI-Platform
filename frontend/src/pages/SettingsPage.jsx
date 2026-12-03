@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import API from '../services/api'
 
 function SettingsPage() {
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [message, setMessage] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() => {
     API.get('/users/profile')
@@ -16,7 +17,7 @@ function SettingsPage() {
 
   const handleLogout = () => {
     localStorage.removeItem('access_token')
-    window.location.href = '/login'
+    navigate('/login', { replace: true })
   }
 
   return (
@@ -44,7 +45,6 @@ function SettingsPage() {
 
       <h2>Account Settings</h2>
       <button onClick={handleLogout}>Logout</button>
-      {message && <p>{message}</p>}
     </div>
   )
 }
