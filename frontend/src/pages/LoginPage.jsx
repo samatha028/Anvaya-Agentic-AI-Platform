@@ -1,9 +1,12 @@
+
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import API from '../services/api'
 
 function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const navigate = useNavigate()
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -16,6 +19,7 @@ function LoginPage() {
       const response = await API.post('/users/login', formData)
       localStorage.setItem('access_token', response.data.access_token)
       alert('Login successful!')
+      navigate('/', { replace: true })
     } catch (error) {
       alert(error.response?.data?.detail || 'Login failed')
     }
@@ -24,7 +28,6 @@ function LoginPage() {
   return (
     <div className="page-content">
       <h1>Login</h1>
-
       <form onSubmit={handleLogin}>
         <input
           type="email"
@@ -33,9 +36,7 @@ function LoginPage() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
-
         <br /><br />
-
         <input
           type="password"
           placeholder="Password"
@@ -43,9 +44,7 @@ function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-
         <br /><br />
-
         <button type="submit">Login</button>
       </form>
     </div>
