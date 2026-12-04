@@ -151,7 +151,7 @@ Enterprise_AI_Project/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/samatha028/Enterprise-Agentic-AI-Platform.git
+git clone https://github.com/samatha028/Anvaya-Agentic-AI-Platform.git
 
 cd Enterprise-Agentic-AI-Platform
 ```
@@ -304,15 +304,17 @@ The platform provides a centralized dashboard to monitor:
 
 GitHub Repository:
 
-https://github.com/samatha028/Enterprise-Agentic-AI-Platform
+https://github.com/samatha028/Anvaya-Agentic-AI-Platform
 
 ---
 
 *Built with Python, FastAPI, React, PostgreSQL, LangGraph, RAG, and Docker.*
 
+
 ## System Architecture
 
-![Project Architecture](screenshots/architecture.png)
+![Anvaya Agentic AI Platform Architecture](screenshots/architecture.png)
+
 ## Project Screenshots
 
 ### Dashboard
@@ -329,6 +331,12 @@ https://github.com/samatha028/Enterprise-Agentic-AI-Platform
 
 ### Execution Tracking
 ![Executions](screenshots/executions.png)
+
+### Agentic AI
+![Agentic AI](screenshots/agentic-ai.png)
+
+### RAG - Document Question Answering
+![RAG](screenshots/rag.png)
 
 ### Settings
 ![Settings](screenshots/settings.png)
