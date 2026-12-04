@@ -1,3 +1,4 @@
+
 import os
 import joblib
 
@@ -24,33 +25,57 @@ class TaskClassifier:
     def train(self):
 
         training_data = [
+            # Support
             "customer cannot login to account",
             "reset my password",
             "user having authentication issue",
+            "customer needs help with account",
+
+            # Payment
             "payment transaction failed",
             "refund money for failed payment",
             "billing issue with invoice",
+            "customer payment problem",
+
+            # Technical
             "website page is not loading",
             "application server error",
             "system performance is slow",
+            "fix technical software issue",
+
+            # Report
             "send monthly sales report",
             "generate business analytics report",
-            "prepare customer data report"
+            "prepare customer data report",
+            "create weekly performance report",
+
+            # Automation
+            "automatically send invoice emails to customers",
+            "schedule monthly invoice emails",
+            "automate email notifications",
+            "automatically process customer orders",
+            "send payment reminders automatically",
+            "automate repetitive business tasks",
+            "automatically generate and send reports"
         ]
 
         labels = [
-            "support",
-            "support",
-            "support",
-            "payment",
-            "payment",
-            "payment",
-            "technical",
-            "technical",
-            "technical",
-            "report",
-            "report",
-            "report"
+            # Support
+            "support", "support", "support", "support",
+
+            # Payment
+            "payment", "payment", "payment", "payment",
+
+            # Technical
+            "technical", "technical", "technical", "technical",
+
+            # Report
+            "report", "report", "report", "report",
+
+            # Automation
+            "automation", "automation", "automation",
+            "automation", "automation", "automation",
+            "automation"
         ]
 
         self.model.fit(training_data, labels)
