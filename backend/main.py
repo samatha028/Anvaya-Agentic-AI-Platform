@@ -8,6 +8,7 @@ from backend.routers import tasks
 from backend.routers import executions
 from backend.routers import ai_ml
 from backend.routers import agentic_ai
+from backend.routers import n8n
 
 from backend.database import Base, engine
 from backend import (
@@ -22,7 +23,7 @@ from backend.routers import rag
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="Enterprise Agentic AI Platform",
+    title="Anvaya Agentic AI Platform",
     description="Enterprise Operations and Intelligent Automation API",
     version="1.0.0"
 )
@@ -54,11 +55,12 @@ app.include_router(executions.router)
 app.include_router(ai_ml.router)
 app.include_router(rag.router)
 app.include_router(agentic_ai.router)
+app.include_router(n8n.router)
 
 @app.get("/")
 def home():
     return {
-        "message": "Welcome to Enterprise Agentic AI Platform",
+        "message": "Welcome to Anvaya Agentic AI Platform",
         "status": "Application is running"
     }
 

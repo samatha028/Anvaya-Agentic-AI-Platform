@@ -5,7 +5,7 @@ function Layout() {
   return (
     <div className="dashboard">
       <aside className="sidebar">
-        <h2>Enterprise AI</h2>
+        <h2>Anvaya AI</h2>
 
         <nav className="sidebar-nav">
           <NavLink to="/" end className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
@@ -26,6 +26,13 @@ function Layout() {
 
           <NavLink to="/executions" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
             Executions
+          </NavLink>
+
+          <NavLink to="/rag" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+            Knowledge Base (RAG)
+            <NavLink to="/agentic-ai" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+  Agentic AI
+</NavLink>
           </NavLink>
 
           <NavLink to="/settings" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>

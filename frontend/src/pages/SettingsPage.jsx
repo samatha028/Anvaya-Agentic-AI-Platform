@@ -40,7 +40,7 @@ function SettingsPage() {
       )}
 
       <h2>Platform Preferences</h2>
-      <p>Platform: Enterprise Agentic AI Platform</p>
+      <p>Platform: Anvaya Agentic AI Platform</p>
       <p>Backend: Connected</p>
 
       <h2>Account Settings</h2>

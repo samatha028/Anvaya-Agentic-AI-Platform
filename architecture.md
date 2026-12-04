@@ -1,4 +1,4 @@
-       ENTERPRISE AGENTIC AI PLATFORM
+       ANVAYA AGENTIC AI PLATFORM
                     |
           +---------+---------+
           |                   |

@@ -3,7 +3,7 @@
 function Dashboard({ agentCount, workflowCount, taskCount, executionCount }) {
   return (
     <>
-      <h1>Enterprise Agentic AI Platform</h1>
+      <h1>Anvaya Agentic AI Platform</h1>
       <p>Intelligent Automation Dashboard</p>
 
       <section className="dashboard-cards">

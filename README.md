@@ -1,10 +1,10 @@
-# Enterprise Agentic AI & Intelligent Automation Platform
+# # Anvaya Agentic AI Platform
 
-An enterprise-level AI-powered platform designed to automate business workflows, manage operations, and provide intelligent assistance using Agentic AI technologies.
+An AI-powered platform designed to manage intelligent AI agents, orchestrate workflows, process business tasks, and automate operations using Agentic AI technologies.
 
 ## 🚀 Project Overview
 
-The Enterprise Agentic AI & Intelligent Automation Platform helps organizations automate business processes through intelligent AI agents, workflow orchestration, task management, and AI-powered decision-making.
+Anvaya Agentic AI Platform helps organizations automate business processes through intelligent AI agents, workflow orchestration, task management, and AI-powered decision-making.
 
 The platform combines modern backend technologies, an interactive frontend, Retrieval-Augmented Generation (RAG), and Agentic AI capabilities.
 
@@ -300,7 +300,7 @@ The platform provides a centralized dashboard to monitor:
 
 ## 👩‍💻 Author
 
-**Enterprise Agentic AI & Intelligent Automation Platform**
+**Anvaya Agentic AI Platform**
 
 GitHub Repository:
 

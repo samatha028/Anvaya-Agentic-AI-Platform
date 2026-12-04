@@ -5,13 +5,13 @@ import requests
 class LLMService:
 
     def __init__(self):
-        self.ollama_url = "http://localhost:11434/api/generate"
+        self.ollama_url = "http://host.docker.internal:11434/api/generate"
         self.model = "llama3.2:3b"
 
     def generate_answer(self, question: str, context: str):
 
         prompt = f"""
-You are an AI assistant for an Enterprise AI Platform.
+You are an AI assistant for Anvaya Agentic AI Platform.
 
 Answer the user's question using only the context provided below.
 If the answer is not available in the context, say so clearly.

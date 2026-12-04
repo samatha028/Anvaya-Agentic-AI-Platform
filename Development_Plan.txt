@@ -74,4 +74,4 @@ Each phase will focus on one major component of the platform.
 
 11. EXPECTED OUTCOME
 
-A web-based Enterprise AI and Intelligent Automation Platform that can process business documents, answer user queries, classify requests, assign tasks, support human approvals, and automate business workflows.
+A web-based Anvaya Agentic AI Platform that can process business documents, answer user queries, classify requests, assign tasks, support human approvals, and automate business workflows.

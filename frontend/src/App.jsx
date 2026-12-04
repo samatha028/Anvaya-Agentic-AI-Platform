@@ -10,6 +10,8 @@ import WorkflowsPage from './pages/WorkflowsPage'
 import TasksPage from './pages/TasksPage'
 import ExecutionsPage from './pages/ExecutionsPage'
 import SettingsPage from './pages/SettingsPage'
+import RAGPage from './pages/RAGPage'
+import AgenticAIPage from './pages/AgenticAIPage'
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
           <Route path="workflows" element={<WorkflowsPage />} />
           <Route path="tasks" element={<TasksPage />} />
           <Route path="executions" element={<ExecutionsPage />} />
+          <Route path="rag" element={<RAGPage />} />
+          <Route path="agentic-ai" element={<AgenticAIPage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Routes>

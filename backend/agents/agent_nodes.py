@@ -14,14 +14,43 @@ def classify_task_node(state):
 
 def execute_task_node(state):
 
+    task = state["task"]
     task_type = state["task_type"]
 
-    result = (
-        f"Task identified as '{task_type}'. "
-        "Ready for the next processing step."
-    )
+    if task_type == "support":
+        result = (
+            f"Support task received: {task}. "
+            "Ready for customer support processing."
+        )
+
+    elif task_type == "payment":
+        result = (
+            f"Payment task received: {task}. "
+            "Ready for payment issue processing."
+        )
+
+    elif task_type == "technical":
+        result = (
+            f"Technical task received: {task}. "
+            "Ready for technical issue processing."
+        )
+
+    elif task_type == "report":
+        result = (
+            f"Report task received: {task}. "
+            "Ready for report generation."
+        )
+
+    elif task_type == "automation":
+        result = (
+            f"Automation task received: {task}. "
+            "Ready for automation workflow processing."
+        )
+
+    else:
+        result = "Unknown task category. Manual review required."
 
     return {
         "result": result,
-        "status": "Task processing completed"
+        "status": "Task execution step completed"
     }
