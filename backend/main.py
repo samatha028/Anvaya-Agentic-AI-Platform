@@ -9,6 +9,7 @@ from backend.routers import executions
 from backend.routers import ai_ml
 from backend.routers import agentic_ai
 from backend.routers import n8n
+from backend.routers import email_automation
 
 from backend.database import Base, engine
 from backend import (
@@ -56,6 +57,7 @@ app.include_router(ai_ml.router)
 app.include_router(rag.router)
 app.include_router(agentic_ai.router)
 app.include_router(n8n.router)
+app.include_router(email_automation.router)        
 
 @app.get("/")
 def home():
