@@ -1,4 +1,4 @@
-# # Anvaya Agentic AI Platform
+# Anvaya Agentic AI Platform
 
 An AI-powered platform designed to manage intelligent AI agents, orchestrate workflows, process business tasks, and automate operations using Agentic AI technologies.
 
@@ -6,7 +6,7 @@ An AI-powered platform designed to manage intelligent AI agents, orchestrate wor
 
 Anvaya Agentic AI Platform helps organizations automate business processes through intelligent AI agents, workflow orchestration, task management, and AI-powered decision-making.
 
-The platform combines modern backend technologies, an interactive frontend, Retrieval-Augmented Generation (RAG), and Agentic AI capabilities.
+The platform combines modern backend technologies, an interactive frontend, Retrieval-Augmented Generation (RAG), Agentic AI capabilities, and workflow automation.
 
 ## ✨ Key Features
 
@@ -45,18 +45,22 @@ The platform combines modern backend technologies, an interactive frontend, Retr
 - Document Processing
 - Text Chunking
 - Embedding Generation
-- Vector Database Integration
+- FAISS Vector Database Integration
 - Context-Based Information Retrieval
 - LLM Integration
+- Knowledge Base Question Answering
 
 ### 8. Agentic AI with LangGraph
 - AI Agent State Management
 - Agent Workflow Orchestration
 - Modular Agent Nodes
 - Intelligent Task Processing
+- Business Action Integration
 
 ### 9. Automation Integration
 - n8n Workflow Automation Integration
+- Gmail Email Automation
+- Automated Email Sending
 
 ### 10. Dashboard
 - Total Agents
@@ -73,15 +77,16 @@ The platform combines modern backend technologies, an interactive frontend, Retr
 
 ## 🛠️ Technologies Used
 
-**Backend**
+### Backend
 - Python
 - FastAPI
 - SQLAlchemy
 - PostgreSQL
+- Neon PostgreSQL (Cloud Database)
 - Pydantic
 - JWT Authentication
 
-**Frontend**
+### Frontend
 - React.js
 - Vite
 - JavaScript
@@ -89,21 +94,24 @@ The platform combines modern backend technologies, an interactive frontend, Retr
 - HTML
 - CSS
 
-**AI & Machine Learning**
+### AI & Machine Learning
 - LangChain
 - LangGraph
 - Sentence Transformers
 - FAISS
 - Retrieval-Augmented Generation (RAG)
 - Large Language Model Integration
+- Scikit-learn
 
-**Automation & Deployment**
+### Automation & Deployment
 - n8n
+- Gmail API
 - Docker
-- Docker Hub
 - Nginx
+- Render (Backend Deployment)
+- Vercel (Frontend Deployment)
 
-**Testing & Version Control**
+### Testing & Version Control
 - Pytest
 - Git
 - GitHub
@@ -111,7 +119,7 @@ The platform combines modern backend technologies, an interactive frontend, Retr
 ## 🏗️ Project Structure
 
 ```text
-Enterprise_AI_Project/
+Anvaya-Agentic-AI-Platform/
 │
 ├── backend/
 │   ├── agents/
@@ -128,12 +136,11 @@ Enterprise_AI_Project/
 │   └── package.json
 │
 ├── tests/
-├── data/
-├── docs/
-│
-├── Dockerfile
+├── screenshots/
 ├── .dockerignore
+├── .env.example
 ├── .gitignore
+├── Dockerfile
 ├── requirements.txt
 └── README.md
 ```
@@ -141,10 +148,9 @@ Enterprise_AI_Project/
 ## ⚙️ Installation and Setup
 
 ### Prerequisites
-
 - Python 3.12+
 - Node.js 22+
-- PostgreSQL
+- PostgreSQL or Neon PostgreSQL
 - Docker Desktop
 - Git
 
@@ -153,7 +159,7 @@ Enterprise_AI_Project/
 ```bash
 git clone https://github.com/samatha028/Anvaya-Agentic-AI-Platform.git
 
-cd Enterprise-Agentic-AI-Platform
+cd Anvaya-Agentic-AI-Platform
 ```
 
 ### 2. Backend Setup
@@ -164,23 +170,19 @@ Create and activate a virtual environment:
 python -m venv venv
 ```
 
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
 Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Configure your database credentials in a local `.env` file.
-
-Example:
-
-```env
-DB_USER=postgres
-DB_PASSWORD=your_password
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=enterprise_ai_db
-```
+Configure your database credentials and required application settings in a local `.env` file using `.env.example` as a reference.
 
 Start the backend:
 
@@ -190,15 +192,11 @@ python -m uvicorn backend.main:app --reload
 
 Backend URL:
 
-```text
 http://localhost:8000
-```
 
 API Documentation:
 
-```text
 http://localhost:8000/docs
-```
 
 ### 3. Frontend Setup
 
@@ -212,9 +210,7 @@ npm run dev
 
 Frontend URL:
 
-```text
 http://localhost:5173
-```
 
 ## 🐳 Docker Deployment
 
@@ -223,13 +219,13 @@ http://localhost:5173
 Run from the project root:
 
 ```bash
-docker build -t enterprise-ai-backend .
+docker build -t anvaya-backend .
 ```
 
 Start backend container:
 
 ```bash
-docker run -d --name enterprise-ai-container --env-file .env -p 8000:8000 enterprise-ai-backend
+docker run -d --name anvaya-backend-container --env-file .env -p 8000:10000 anvaya-backend
 ```
 
 ### Frontend Docker Image
@@ -237,40 +233,45 @@ docker run -d --name enterprise-ai-container --env-file .env -p 8000:8000 enterp
 Run from the frontend directory:
 
 ```bash
-docker build -t enterprise-ai-frontend .
+docker build -t anvaya-frontend .
 ```
 
 Start frontend container:
 
 ```bash
-docker run -d --name enterprise-ai-frontend-container -p 3000:80 enterprise-ai-frontend
+docker run -d --name anvaya-frontend-container -p 3000:80 anvaya-frontend
 ```
 
 ### Access the Application
 
 Frontend:
 
-```text
 http://localhost:3000
-```
 
 Backend:
 
-```text
 http://localhost:8000
-```
 
 Swagger API Documentation:
 
-```text
 http://localhost:8000/docs
-```
 
 Health Check:
 
-```text
 http://localhost:8000/health
-```
+
+## ☁️ Cloud Deployment
+
+### Backend
+- Platform: Render
+- Database: Neon PostgreSQL
+
+### Frontend
+- Platform: Vercel
+
+### Automation
+- Platform: n8n
+- Email Integration: Gmail API
 
 ## 📊 Dashboard
 
@@ -287,7 +288,7 @@ The platform provides a centralized dashboard to monitor:
 - Keep database credentials in `.env`.
 - Never commit `.env` or private API keys to GitHub.
 - Use `.env.example` for sharing configuration templates.
-- Configure production secrets securely before public deployment.
+- Configure production secrets securely before deployment.
 
 ## 🎯 Project Goals
 
@@ -298,6 +299,22 @@ The platform provides a centralized dashboard to monitor:
 - Implement Agentic AI orchestration.
 - Provide scalable and maintainable application architecture.
 
+## 🏗️ System Architecture
+
+Anvaya Agentic AI Platform integrates the React frontend, FastAPI backend, PostgreSQL database, Agentic AI, RAG pipeline, and n8n automation workflows.
+
+![Anvaya System Architecture](screenshots/architecture.png)
+
+## 📸 Project Screenshots
+
+### Agentic AI
+
+![Agentic AI](screenshots/agentic-ai.png)
+
+### Knowledge Base - RAG
+
+![RAG](screenshots/rag.png)
+
 ## 👩‍💻 Author
 
 **Anvaya Agentic AI Platform**
@@ -306,37 +323,4 @@ GitHub Repository:
 
 https://github.com/samatha028/Anvaya-Agentic-AI-Platform
 
----
-
-*Built with Python, FastAPI, React, PostgreSQL, LangGraph, RAG, and Docker.*
-
-
-## System Architecture
-
-![Anvaya Agentic AI Platform Architecture](screenshots/architecture.png)
-
-## Project Screenshots
-
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
-
-### Agent Management
-![Agents](screenshots/agents.png)
-
-### Workflow Management
-![Workflows](screenshots/workflows.png)
-
-### Task Management
-![Tasks](screenshots/tasks.png)
-
-### Execution Tracking
-![Executions](screenshots/executions.png)
-
-### Agentic AI
-![Agentic AI](screenshots/agentic-ai.png)
-
-### RAG - Document Question Answering
-![RAG](screenshots/rag.png)
-
-### Settings
-![Settings](screenshots/settings.png)
+Built with Python, FastAPI, React, PostgreSQL, LangGraph, RAG, n8n, and Docker.
