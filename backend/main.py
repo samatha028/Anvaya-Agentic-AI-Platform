@@ -25,10 +25,9 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Anvaya Agentic AI Platform",
-    description="Enterprise Operations and Intelligent Automation API",
+    description="Anvaya Agentic AI Platform - Intelligent Automation, Agentic AI, RAG and Workflow Automation API",
     version="1.0.0"
 )
-
 
 app.add_middleware(
     CORSMiddleware,
